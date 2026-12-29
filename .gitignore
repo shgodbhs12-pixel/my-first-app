@@ -1,0 +1,15 @@
+# 환경 변수와 API 키 파일은 업로드하지 않습니다.
+.env
+.env.*
+*.env
+*.key
+*.pem
+credentials.json
+secrets.json
+api_key*
+apikey*
+
+# 개인정보가 담긴 파일은 업로드하지 않습니다.
+private/
+personal/
+*.private.*
