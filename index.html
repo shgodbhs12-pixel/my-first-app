@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Lotus Core</title><link rel="stylesheet" href="./style.css?v=2"></head><body><button class="mode" id="mode">☾ 다크모드</button><main class="card"><svg class="lotus" viewBox="0 0 160 120" aria-label="파스텔 연꽃"><defs><linearGradient id="petal" x2="0.3" y2="1"><stop stop-color="#fff2f6"/><stop offset="1" stop-color="#e5b4ce"/></linearGradient><linearGradient id="outer" x2="0" y2="1"><stop stop-color="#f8e7f4"/><stop offset="1" stop-color="#cdbde4"/></linearGradient></defs><ellipse cx="80" cy="105" rx="54" ry="5" fill="#dbe8df"/><path d="M80 101 Q28 111 12 59 Q53 56 80 101 M80 101 Q132 111 148 59 Q107 56 80 101" fill="url(#outer)" stroke="#e4cfe2"/><path d="M80 101 Q29 77 36 27 Q75 40 80 101 M80 101 Q131 77 124 27 Q85 40 80 101 M80 101 Q43 61 80 10 Q117 61 80 101" fill="url(#petal)" stroke="#e8c8d9"/><path d="M80 103 Q36 108 25 76 Q60 69 80 103 M80 103 Q124 108 135 76 Q100 69 80 103" fill="#f4d7e5" stroke="#ebc9db"/></svg>
+<!-- 연꽃 피우기 버튼 -->
+<button class="secondary" id="bloom">연꽃 피우기</button><p class="subtitle">MY FIRST VIBE CODING</p><h1 id="greeting">안녕하세요!</h1><p>나의 첫 바이브코딩 페이지입니다.</p><form id="hello"><input id="name" aria-label="이름" maxlength="30" placeholder="이름을 입력해 주세요"><button>인사하기</button></form><p id="message" aria-live="polite"></p><section class="goal"><h2><label for="goal">오늘의 목표</label></h2><textarea id="goal" maxlength="1000" placeholder="오늘 이루고 싶은 목표를 적어보세요."></textarea><div class="actions"><button id="save">목표 저장</button><button class="secondary" id="delete">삭제</button></div><p id="status" role="status"></p><p id="saved"></p></section>
+<!-- 새로 추가한 버튼 -->
+<section class="goal"><h2>오늘의 응원</h2><button id="cheer">응원 메시지 보기</button><p id="cheerMessage" aria-live="polite"></p></section></main><script>
+const $=id=>document.getElementById(id);
+$('mode').addEventListener('click',()=>{$('mode').textContent=document.body.classList.toggle('dark')?'☀ 라이트모드':'☾ 다크모드'});
+$('hello').addEventListener('submit',e=>{e.preventDefault();const name=$('name').value.trim();$('greeting').textContent=name?`안녕하세요, ${name}님!`:'안녕하세요!';$('message').textContent=name?`${name}님, 만나서 반가워요! 오늘도 아름다운 하루 보내세요. 🌸`:'이름을 먼저 입력해 주세요.'});
+const key='lotus.todayGoal';
+function showGoal(goal){$('saved').textContent=goal?'저장된 목표: '+goal:'';}
+try{const goal=localStorage.getItem(key)||'';$('goal').value=goal;showGoal(goal)}catch(e){$('status').textContent='이 브라우저에서는 로컬 저장소를 사용할 수 없습니다.'}
+$('save').addEventListener('click',()=>{const goal=$('goal').value.trim();if(!goal){$('status').textContent='목표를 먼저 입력해 주세요.';return}try{localStorage.setItem(key,goal);showGoal(goal);$('status').textContent='목표가 저장되었습니다. 🌸'}catch(e){$('status').textContent='저장하지 못했습니다. 브라우저 설정을 확인해 주세요.'}});
+$('delete').addEventListener('click',()=>{try{localStorage.removeItem(key);$('goal').value='';showGoal('');$('status').textContent='저장된 목표를 삭제했습니다.'}catch(e){$('status').textContent='목표를 삭제하지 못했습니다.'}});
+// 응원 메시지 목록
+const cheers=['오늘도 잘하고 있어요! 🌸','천천히 해도 괜찮아요.','작은 한 걸음이 큰 변화를 만들어요.','당신의 하루를 응원해요!'];
+let cheerIndex=0;
+// 버튼을 클릭할 때마다 다음 응원 메시지를 보여 줍니다.
+$('cheer').addEventListener('click',()=>{$('cheerMessage').textContent=cheers[cheerIndex];cheerIndex=(cheerIndex+1)%cheers.length});
+// 연꽃 피우기: 버튼을 누르면 연꽃이 피어나는 애니메이션을 다시 실행합니다.
+const lotus=document.querySelector('.lotus');
+$('bloom').addEventListener('click',()=>{
+  lotus.classList.remove('blooming');
+  void lotus.getBoundingClientRect(); // 애니메이션을 처음부터 다시 시작하기 위한 처리
+  lotus.classList.add('blooming');
+});
+lotus.addEventListener('animationend',()=>lotus.classList.remove('blooming'));
+</script></body></html>
